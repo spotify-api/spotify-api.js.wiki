@@ -10,8 +10,9 @@ Here are some importating renaming of classes and methods from v8!
 2. `Auth.get` => `Auth.getApiToken`
 3. `Auth.refresh` => `Auth.getRefreshToken`
 4. `CacheManager` => `Collection`
-5. Structures are directly exported without using the `Structures` namspace like in v7
-6. Manager classes ends with `Manager` on v8
+5. `Spotify` => `Util`
+6. Structures are directly exported without using the `Structures` namspace like in v7
+7. Manager classes ends with `Manager` on v8
 
 ## Logging in to the client
 
@@ -56,6 +57,10 @@ In v7 what you were doing was:
 ```js
 const items = await client.playlists.getTracks('id');
 ```
+
+## Complete Spotify Api
+
+In v8, there will be a covers the whole spotify api with all endpoints!
 
 ## Cache Events
 
