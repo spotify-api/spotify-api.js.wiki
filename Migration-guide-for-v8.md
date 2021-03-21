@@ -2,6 +2,17 @@
 
 Spotify-api.js v7 had many methods broken and some defects with it! So, incase if you have got habit of v7! Here is our migration changes!
 
+## Renaming classes and methods
+
+Here are some importating renaming of classes and methods from v8!
+
+1. `UserPlayer` => `PlayerManager`
+2. `Auth.get` => `Auth.getApiToken`
+3. `Auth.refresh` => `Auth.getRefreshToken`
+4. `CacheManager` => `Collection`
+5. Structures are directly exported without using the `Structures` namspace like in v7
+6. Manager classes ends with `Manager` on v8
+
 ## Logging in to the client
 
 With v8 there are many way to login instead of first creating your token through `Auth` class!
@@ -27,6 +38,24 @@ const { refreshToken } = await client.login({
 ```
 
 While loggin in with current user authenication, `login` method will return a `AuthRefresh` object!
+
+## Exteremely Typed
+
+With v8, typings are extremely typed with interfaces and types. Many typings are removed for some reasons.
+
+## Paging
+
+When using v7, Spotify-api.js always returns an array instead of a paging object which leads to loss of many information in the paging object! To prevent v8 has brought up with the Paging object. You can view the new v8 docs to know where and all arrays are replaced with paging objects! Here is an example:
+
+```js
+const { items } = await client.playlists.getTracks('id');
+```
+
+In v7 what you were doing was:
+
+```js
+const items = await client.playlists.getTracks('id');
+```
 
 ## Cache Events
 
