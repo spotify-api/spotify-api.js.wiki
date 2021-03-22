@@ -40,6 +40,34 @@ const { refreshToken } = await client.login({
 
 While loggin in with current user authenication, `login` method will return a `AuthRefresh` object!
 
+## Error handelling
+
+In v7, error handelling in spotify-api.js is a very big issue, so comming up to v8, here as some easy ways. Lets take a gist of it:
+
+```js
+try{
+    // Your spotify code
+} catch(e) {
+   if(e.isSpotifyError){
+       console.log(`Spotify responded the api with ${e.response.status}!`);
+   }
+}
+```
+
+You can view the docs for `UnexpectedError` class of spotify-api.js. There is also one more way to add global error handelling
+
+```js
+const Spotify = require('spotify-api.js');
+
+Spotify.handleError = e => {
+    if(e.response && e.response.status == 404) return null; // This piece of code is required. If not entered, the package will throw error on 404 too
+    if(e.response && e.response.data){
+        console.log('Spotify error: ' + e.response.data.message);
+    }
+    else console.log(e);
+}
+```
+
 ## Exteremely Typed
 
 With v8, typings are extremely typed with interfaces and types. Many typings are removed for some reasons.
