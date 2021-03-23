@@ -49,7 +49,7 @@ try{
     // Your spotify code
 } catch(e) {
    if(e.isSpotifyError){
-       console.log(`Spotify responded api with ${e.status}!`);
+       console.log(`Spotify responded api with ${e.response.status}!`);
    }
 }
 ```
